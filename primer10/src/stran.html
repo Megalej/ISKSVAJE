@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>esp32</title>
+</head>
+
+<body>
+    <h2>Primer s spletnim vticnikom WebSocket na portu 81.</h2>
+    <button onclick='prizgi1()'>Prizgi LED</button>
+    <button onclick='ugasni1()'>Ugasni LED</button>
+
+    <script>
+        let povezava = new WebSocket('ws://192.168.178.81:81/');   //vzpostavitev povezave preko spletnega vticnika
+    
+
+    function prizgi1(){
+        povezava.send('1'); //na esp32 posljemo sporocilo za prizig LED diodge
+    }
+
+        function ugasni1(){
+        povezava.send('0'); //na esp32 posljemo sporocilo za izklop LED diodge
+    }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graf</title>
+</head>
+<body>
+Primer z grafom
+<br>
+<canvas id="platno1" width="800" height="100" style="border: 1px dashed #099999"></canvas>
+<script>
+    "use strict";
+    let can1, platno1;  //def dveh spremenljivk za platno
+
+    //boileplate za nastavitev platna
+    can1 = document.getElementById("platno1"); //pridobimo element platno1 iz HTML-ja
+    platno1 = can1.getContext("2d"); //nastavimo 2D kontekst za risanje na platnu, od tu dalje za risanje uporabljamo spremenljivko platno1
+
+    let x = new Array(); //ustvarimo novo tabelo z imenom x, ki lahko shrani 5 vrednosti
+    let y = new Array(); //ustvarimo novo tabelo z imenom y, ki lahko shrani 5 vrednosti
+
+    x=[10, 110, 210, 310, 410];
+    y=[70, 35, 50, 25, 45];
+
+
+
+    platno1.strokeStyle = "#FF0000"; //nastavimo rdečo barvo črte
+    platno1.beginPath(); //začnemo novo pot za risanje
+
+    for (let i = 0; i < x.length; i++) {
+        platno1.lineTo(x[i], y[i]); //točka linije na koordinatah (x[i], y[i])
+    }
+    platno1.stroke(); //narišemo linijo po določenih točkah)
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket test10</title>
+</head>
+<body>
+    <p>IoT vmesnik - WebSocket.</p>
+
+    <button id="poslji-JSON-sporocilo" onclick="pošljiJSONsporočilo()">
+        pošljiJSONsporočilo
+    </button>
+
+    <p></p>
+
+    Sporočilo:
+    <input id="JSONsporočilo" size="60" value='{"tipSporočila":"LED","pin":2,"vrednost":1}'>
+
+    <br><br>
+
+    <div id="izpis1"></div>
+
+    <script>
+        "use strict";
+
+        let izpis1 = document.getElementById("izpis1"); // html element, v katerega bomo izpisovali sporočila
+        let ws = new WebSocket("ws://192.168.178.85:8888"); // povezava na node.js prek porta 8888
+
+        function pošljiJSONsporočilo() { // ob pritisku na gumb izvedemo funkcijo
+            let JSONsporočilo = document.getElementById("JSONsporočilo").value; // string iz input polja
+            ws.send(JSONsporočilo); // sporočilo pošljemo preko spletnega vtičnika ws port 8888
+        }
+
+        ws.onmessage = function (event) { // funkcija, ki se izvede, ko prejmemo sporočilo iz node.js strežnika
+            let msg = JSON.parse(event.data); // string pretvorimo v JSON objekt
+
+            switch (msg.tipSporočila) { // glede na tip sporočila izvedemo ustrezen del kode
+                case "tipka":
+                    izpis1.innerHTML = event.data;
+                    break;
+
+                default:
+                    izpis1.innerHTML = event.data;
+                    break;
+            }
+        };
+    </script>
+</body>
+</html>

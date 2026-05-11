@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platno</title>
+</head>
+<body>
+
+    <canvas id ="platno-1" width="200" height="100" style="border: 1px dashed #099999;"></canvas>
+
+    <script>
+        const plat1 =document.getElementById("platno-1");
+        const platno1 =plat1.getContext("2d");
+
+        platno1.fillStyle = "#0000FF";
+        platno1.fillRect(0,0,200,100);
+    </script>
+
+</body>
+</html>

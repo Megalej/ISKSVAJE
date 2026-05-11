@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graf</title>
+</head>
+<body>
+Primer z grafom
+<br>
+<canvas id="platno1" width="800" height="100" style="border: 1px dashed #099999"></canvas>
+<br>
+<canvas id="platno2" width="800" height="100" style="border: 1px dashed #099999"></canvas>
+<br>
+<canvas id="platno3" width="800" height="100" style="border: 1px dashed #099999"></canvas>
+<script>
+    "use strict";
+    let can1, platno1;  //def dveh spremenljivk za platno
+
+    let casovnik; 
+
+    let graf1; //spremenljivka, ki predstavlja prvi graf (objekt razreda graf)
+    let graf2; //spremenljivka, ki predstavlja prvi graf (objekt razreda graf)
+    let graf3; //spremenljivka, ki predstavlja prvi graf (objekt razreda graf)
+
+    class Graf{
+        constructor(idPlatna){
+            //boileplate za nastavitev platna
+            this.can1 = document.getElementById(idPlatna); //pridobimo element platno iz HTML-ja
+            this.platno1 = this.can1.getContext("2d"); //nastavimo 2D kontekst za risanje na platnu,
+            this.platno1.strokeStyle = "#FF0000"; //nastavimo rdeco barvo crte
+            this.x = new Array(); //ustvarimo novo tabelo z imenom x, ki lahko shrani 5 vrednosti
+            this.y = new Array(); //ustvarimo novo tabelo z imenom y, ki lahko shrani 5 vrednosti
+            this.maxGrafX = this.can1.width; //nastavimo spremenljivko maxGrafX na sirino platna
+            this.maxGrafY = this.can1.height; //nastavimo spremenljivko maxGrafY na visino platna
+
+                for (let i = 0; i < this.maxGrafX; i++) {
+                this.x[i] = i;
+            }
+        }
+
+            // funkcija najprej polni tabelo y z vrednostmi, ki jih posredujemo v argumentu
+            // ko je tabela y polna, prvo vrednost brisemo in na koncu tabele y novo vrednost dodamo
+        dodajVrednostAliBrisiIndodaj(yVrednost){ 
+            if (this.y.length == this.maxGrafX + 1) { //ce je platno veliko 10x10, imamo 11x11 tock, zaradi tega +1
+                this.y.splice(0,1); //na mestu 0 v tabeli y brišemo 1 element, torej prvi element tabele y
+                this.y.push(yVrednost); //na konec tabele y dodamo novo naključno vrednost med 0 in 100
+            }
+            else // ce tabela y še ni polna, samo dodajamo nove naključne vrednosti
+            {
+                this.y.push(yVrednost); //na konec tabele y dodamo novo naključno vrednost med 0 in 100
+            }
+        }
+
+        izrisi(yVrednost){
+            this.dodajVrednostAliBrisiIndodaj(yVrednost); //klicem funkcijo, ki doda vrednost (ali brise in doda)
+
+            this.platno1.clearRect(0, 0, this.can1.width, this.can1.height); //počistimo platno od koordinat (0, 0) do koordinat (maxGrafX, maxGrafY)
+
+            this.platno1.beginPath(); //začnemo novo pot za risanje
+
+            for (let i = 0; i < this.x.length; i++) {
+                this.platno1.lineTo(this.x[i], this.y[i]); //vrednost prikazemo na koordinatah (x[i], y[i]) nakljucne med 0 in 100
+            }
+
+            this.platno1.stroke(); //narisemo linijo po dolocenih tockah
+        }
+    }
+
+    function zanka(){
+        graf1.izrisi(Math.random()* 100); //izrisemo vrednost na graf1
+        graf2.izrisi(Math.random()* 100); //izrisemo vrednost na graf2
+        graf3.izrisi(Math.random()* 100); //izrisemo vrednost na graf3
+        casovnik = setTimeout(zanka, 10); //nastavimo casovnik, ki bo po 100 milisekundah poklical funkcijo zanka
+    }
+
+    graf1 = new Graf("platno1"); //ustvarimo graf1 kot objekt razreda Graf, ki deluje na platnu z id-jem "platno1"
+    graf2 = new Graf("platno2"); //ustvarimo graf2 kot objekt razreda Graf, ki deluje na platnu z id-jem "platno2"
+    graf3 = new Graf("platno3"); //ustvarimo graf3 kot objekt razreda Graf, ki deluje na platnu z id-jem "platno3"
+
+    zanka(); //pokličemo funkcijo zanka, da se začne izvajati
+</script>
+</body>
+</html>

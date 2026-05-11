@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graf</title>
+</head>
+<body>
+Primer z grafom
+<br>
+<canvas id="platno1" width="800" height="100" style="border: 1px dashed #099999"></canvas>
+<script>
+    "use strict";
+    let can1, platno1;  //def dveh spremenljivk za platno
+
+    //boileplate za nastavitev platna
+    can1 = document.getElementById("platno1"); //pridobimo element platno1 iz HTML-ja
+    platno1 = can1.getContext("2d"); //nastavimo 2D kontekst za risanje na platnu, od tu dalje za risanje uporabljamo spremenljivko platno1
+
+    let x = new Array(); //ustvarimo novo tabelo z imenom x, ki lahko shrani 5 vrednosti
+    let y = new Array(); //ustvarimo novo tabelo z imenom y, ki lahko shrani 5 vrednosti
+
+    
+
+    x[0] = 10; y[0] = 70;
+    x[1] = 110; y[1] = 35;
+    x[2] = 210; y[2] = 50;
+    x[3] = 310; y[3] = 25;
+    x[4] = 410; y[4] = 45;
+
+    platno1.strokeStyle = "#FF0000"; //nastavimo rdečo barvo črte
+    platno1.beginPath(); //začnemo novo pot za risanje
+    platno1.lineTo(x[0], y[0]); //prva točka linije na koordinatah (x[0], y[0])
+    platno1.lineTo(x[1], y[1]); //druga točka linije na koordinatah (x[1], y[1])
+    platno1.lineTo(x[2], y[2]); //tretja točka linije na koordinatah (x[2], y[2])
+    platno1.lineTo(x[3], y[3]); //četrta točka linije na koordinatah (x[3], y[3])
+    platno1.lineTo(x[4], y[4]); //peta točka linije na koordinatah (x[4], y[4])
+    platno1.stroke(); //narišemo linijo po določenih točkah)
+</script>
+</body>
+</html>

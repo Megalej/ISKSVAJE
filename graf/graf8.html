@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graf</title>
+</head>
+<body>
+Primer z grafom
+<br>
+<canvas id="platno1" width="800" height="100" style="border: 1px dashed #099999"></canvas>
+<script>
+    "use strict";
+    let can1, platno1;  //def dveh spremenljivk za platno
+
+    //boileplate za nastavitev platna
+    can1 = document.getElementById("platno1"); //pridobimo element platno1 iz HTML-ja
+    platno1 = can1.getContext("2d"); //nastavimo 2D kontekst za risanje na platnu, od tu dalje za risanje uporabljamo spremenljivko platno1
+
+    let x = new Array(); //ustvarimo novo tabelo z imenom x, ki lahko shrani 5 vrednosti
+    let y = new Array(); //ustvarimo novo tabelo z imenom y, ki lahko shrani 5 vrednosti
+
+    let maxGrafX = can1.width; //nastavimo spremenljivko maxGrafX na širino platna
+    let maxGrafY = can1.height; //nastavimo spremenljivko maxGrafY na višino platna
+
+    let casovnik; 
+
+    //inicializacija tabele x
+    for (let i = 0; i < can1.width; i++) {
+        x[i] = i;
+    }
+
+    platno1.strokeStyle = "#FF0000"; //nastavimo rdečo barvo črte
+
+    // funkcija najprej polni tabelo y z vrednostmi, ki jih posredujemo v argumentu
+    // ko je tabela y polna, prvo vrednost brisemo in na koncu tabele y novo vrednost dodamo
+    function dodajVrednostAliBrisiIndodaj(yVrednost){ 
+        if (y.length == maxGrafX + 1) { //ce je platno veliko 10x10, imamo 11x11 tock, zaradi tega +1
+            y.splice(0,1); //na mestu 0 v tabeli y brišemo 1 element, torej prvi element tabele y
+            y.push(yVrednost); //na konec tabele y dodamo novo naključno vrednost med 0 in 100
+        }
+        else // ce tabela y še ni polna, samo dodajamo nove naključne vrednosti
+        {
+            y.push(yVrednost); //na konec tabele y dodamo novo naključno vrednost med 0 in 100
+        }
+    }
+
+    function izrisi(yVrednost){
+        dodajVrednostAliBrisiIndodaj(yVrednost); //klicem funkcijo, ki doda vrednost (ali brise in doda)
+
+        platno1.clearRect(0, 0, can1.width, can1.height); //počistimo platno od koordinat (0, 0) do koordinat (maxGrafX, maxGrafY)
+
+        platno1.beginPath(); //začnemo novo pot za risanje
+
+        for (let i = 0; i < x.length; i++) {
+            platno1.lineTo(x[i], y[i]); //vrednost prikazemo na koordinatah (x[i], y[i]) nakljucne med 0 in 100
+        }
+
+        platno1.stroke(); //narisemo linijo po dolocenih tockah
+    }
+
+    function zanka(){
+        izrisi(Math.random()* 100); //klicemo funkcijo izrisi, ki bo dodala nakljucno vrednost med 0 in 100 in izrisala graf
+        casovnik = setTimeout(zanka, 10); //nastavimo casovnik, ki bo po 100 milisekundah poklical funkcijo zanka
+    }
+    zanka(); //pokličemo funkcijo zanka, da se začne izvajati
+</script>
+</body>
+</html>
